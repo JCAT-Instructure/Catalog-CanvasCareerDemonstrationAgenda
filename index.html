@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FireWise | Operational Demo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <style>
+        body { font-family: 'Outfit', sans-serif; background-color: #F0F4F8; scroll-behavior: smooth; overflow-x: hidden;}
+        
+        /* Smooth Selection */
+        .step-active { 
+            border-color: #F3592A; 
+            background-color: white; 
+            transform: scale(1.02) translateX(10px); 
+            box-shadow: 0 20px 25px -5px rgba(243, 89, 42, 0.15); 
+        }
+
+        /* Movement Animations */
+        @keyframes dataFlow {
+            0% { stroke-dashoffset: 100; opacity: 0.2; }
+            50% { opacity: 1; }
+            100% { stroke-dashoffset: 0; opacity: 0.2; }
+        }
+        .flow-line {
+            stroke-dasharray: 10;
+            animation: dataFlow 3s linear infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-10px); }
+        }
+        .float-anim { animation: float 4s ease-in-out infinite; }
+
+        .slide-in-right { animation: slideRight 0.5s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+        @keyframes slideRight {
+            from { opacity: 0; transform: translateX(30px); }
+            to { opacity: 1; transform: translateX(0); }
+        }
+
+        .pulse-orange { animation: pulseOrange 2s infinite; }
+        @keyframes pulseOrange {
+            0% { box-shadow: 0 0 0 0 rgba(243, 89, 42, 0.4); }
+            70% { box-shadow: 0 0 0 15px rgba(243, 89, 42, 0); }
+            100% { box-shadow: 0 0 0 0 rgba(243, 89, 42, 0); }
+        }
+    </style>
+</head>
+<body class="p-4 md:p-8 min-h-screen flex flex-col">
+
+    <header class="max-w-7xl mx-auto w-full flex flex-col md:flex-row justify-between items-center mb-12 gap-6">
+        <div class="flex items-center gap-5">
+            <div class="bg-[#243342] text-white w-14 h-14 rounded-2xl flex items-center justify-center font-black text-3xl shadow-xl">F</div>
+            <div>
+                <h1 class="text-2xl font-800 tracking-tight text-slate-900 uppercase">FireWise <span class="text-orange-600">Ops Engine</span></h1>
+                <p class="text-xs text-slate-400 font-bold uppercase tracking-[0.3em]">Infrastructure Visualization</p>
+            </div>
+        </div>
+    </header>
+
+    <main class="max-w-7xl mx-auto w-full grid grid-cols-1 lg:grid-cols-12 gap-10 flex-grow">
+        
+        <div class="lg:col-span-4 space-y-3">
+            <div id="step-nav-1" onclick="showStep(1)" class="nav-card cursor-pointer p-5 rounded-3xl border-2 border-transparent transition-all group">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-slate-200 rounded-xl flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-all">
+                        <i data-lucide="hub" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-800 text-sm uppercase text-slate-700">1. Deploy Architecture</span>
+                </div>
+            </div>
+
+            <div id="step-nav-2" onclick="showStep(2)" class="nav-card cursor-pointer p-5 rounded-3xl border-2 border-transparent transition-all group">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-slate-200 rounded-xl flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-all">
+                        <i data-lucide="refresh-ccw" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-800 text-sm uppercase text-slate-700">2. Sync Global Content</span>
+                </div>
+            </div>
+
+            <div id="step-nav-3" onclick="showStep(3)" class="nav-card cursor-pointer p-5 rounded-3xl border-2 border-transparent transition-all group">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-slate-200 rounded-xl flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-all">
+                        <i data-lucide="layers" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-800 text-sm uppercase text-slate-700">3. Port Legacy IP</span>
+                </div>
+            </div>
+
+            <div id="step-nav-4" onclick="showStep(4)" class="nav-card cursor-pointer p-5 rounded-3xl border-2 border-transparent transition-all group">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-slate-200 rounded-xl flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-all">
+                        <i data-lucide="shopping-cart" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-800 text-sm uppercase text-slate-700">4. Commercialize</span>
+                </div>
+            </div>
+
+            <div id="step-nav-5" onclick="showStep(5)" class="nav-card cursor-pointer p-5 rounded-3xl border-2 border-transparent transition-all group">
+                <div class="flex items-center gap-4">
+                    <div class="w-10 h-10 bg-slate-200 rounded-xl flex items-center justify-center group-hover:bg-orange-500 group-hover:text-white transition-all">
+                        <i data-lucide="zap" class="w-5 h-5"></i>
+                    </div>
+                    <span class="font-800 text-sm uppercase text-slate-700">5. Auto-Provision</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="lg:col-span-8">
+            <div id="visual-canvas" class="bg-white rounded-[3rem] shadow-2xl p-10 min-h-[600px] relative overflow-hidden flex items-center justify-center border border-white">
+                </div>
+        </div>
+    </main>
+
+    <script>
+        const steps = {
+            1: {
+                content: `
+                <div class="slide-in-right w-full flex flex-col items-center">
+                    <div class="mb-12 text-center">
+                        <h2 class="text-3xl font-black uppercase italic text-slate-900">Multi-Tenant Hierarchy</h2>
+                        <p class="text-slate-400 font-bold text-xs tracking-widest mt-2 uppercase">Isolated Municipal Sovereignty</p>
+                    </div>
+                    <div class="relative w-full max-w-lg">
+                        <svg class="absolute inset-0 w-full h-full" style="z-index:0">
+                            <path d="M 250 120 L 100 250" stroke="#E2E8F0" stroke-width="4" fill="none" />
+                            <path d="M 250 120 L 400 250" stroke="#E2E8F0" stroke-width="4" fill="none" />
+                            <circle cx="250" cy="120" r="4" fill="#F3592A" />
+                        </svg>
+                        
+                        <div class="relative z-10 flex flex-col items-center gap-24">
+                            <div class="bg-slate-900 p-6 rounded-3xl shadow-2xl border-b-4 border-orange-500 w-64 text-center float-anim">
+                                <i data-lucide="shield" class="text-orange-500 mx-auto mb-2"></i>
+                                <span class="text-white font-black text-sm uppercase block">FireWise Root Hub</span>
+                            </div>
+                            
+                            <div class="flex justify-between w-full">
+                                <div class="bg-white p-5 rounded-2xl border-2 border-slate-100 shadow-lg w-40 text-center transform -rotate-2">
+                                    <i data-lucide="map-pin" class="text-slate-400 mx-auto mb-2 w-4 h-4"></i>
+                                    <span class="text-slate-700 font-bold text-xs uppercase">Vancouver Node</span>
+                                </div>
+                                <div class="bg-white p-5 rounded-2xl border-2 border-slate-100 shadow-lg w-40 text-center transform rotate-2">
+                                    <i data-lucide="map-pin" class="text-slate-400 mx-auto mb-2 w-4 h-4"></i>
+                                    <span class="text-slate-700 font-bold text-xs uppercase">Calgary Node</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>`
+            },
+            2: {
+                content: `
+                <div class="slide-in-right w-full">
+                    <div class="text-center mb-10">
+                        <h2 class="text-3xl font-black uppercase italic text-slate-900">Blueprint Master Sync</h2>
+                        <p class="text-slate-400 font-bold text-xs tracking-widest mt-2 uppercase">Instant Global Updates</p>
+                    </div>
+                    <div class="bg-slate-50 p-8 rounded-[2rem] flex items-center justify-between gap-4 relative">
+                         <div class="w-1/3 bg-white p-6 rounded-3xl shadow-xl border-2 border-orange-500 text-center pulse-orange z-10">
+                            <i data-lucide="file-check" class="text-orange-600 mx-auto mb-2 w-10 h-10"></i>
+                            <span class="text-slate-900 font-black text-xs uppercase">Master Course</span>
+                            <button class="mt-4 bg-orange-500 text-white text-[9px] px-4 py-2 rounded-full font-black uppercase">Push Sync</button>
+                         </div>
+                         
+                         <div class="flex-1 h-[2px] bg-slate-200 relative">
+                             <div class="absolute inset-0 overflow-hidden">
+                                <div class="h-full bg-orange-500 w-20 animate-[move_2s_linear_infinite]" style="animation: pushData 1.5s infinite"></div>
+                             </div>
+                         </div>
+
+                         <div class="w-1/3 space-y-3">
+                            <div class="p-3 bg-white rounded-xl shadow-sm border border-slate-100 flex items-center gap-3">
+                                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                                <span class="text-[10px] font-bold text-slate-600 uppercase">Updating Region A...</span>
+                            </div>
+                            <div class="p-3 bg-white rounded-xl shadow-sm border border-slate-100 flex items-center gap-3">
+                                <div class="w-2 h-2 bg-green-500 rounded-full animate-pulse"></div>
+                                <span class="text-[10px] font-bold text-slate-600 uppercase">Updating Region B...</span>
+                            </div>
+                         </div>
+                    </div>
+                </div>
+                <style>
+                    @keyframes pushData { from { left: -20%; } to { left: 100%; } }
+                </style>`
+            },
+            3: {
+                content: `
+                <div class="slide-in-right w-full grid grid-cols-2 gap-8 items-center">
+                    <div class="space-y-4">
+                        <h2 class="text-3xl font-black uppercase italic text-slate-900 leading-tight">Content <br>Ingestion</h2>
+                        <p class="text-slate-500 text-sm">We take your legacy SCORM/LTI packages and wrap them in a modern delivery engine.</p>
+                        <div class="flex flex-wrap gap-2 pt-4">
+                            <span class="bg-blue-100 text-blue-700 text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-widest">SCORM 1.2</span>
+                            <span class="bg-purple-100 text-purple-700 text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-widest">LTI 1.3</span>
+                            <span class="bg-green-100 text-green-700 text-[10px] px-3 py-1 rounded-full font-black uppercase tracking-widest">xAPI</span>
+                        </div>
+                    </div>
+                    <div class="bg-slate-900 p-10 rounded-[3rem] text-center shadow-2xl relative overflow-hidden group">
+                        <div class="absolute top-0 left-0 w-full h-full opacity-20 pointer-events-none">
+                            <div class="absolute top-[-10%] left-[-10%] w-40 h-40 bg-orange-500 rounded-full blur-3xl group-hover:scale-150 transition-transform"></div>
+                        </div>
+                        <i data-lucide="hard-drive-upload" class="text-orange-500 w-16 h-16 mx-auto mb-6 float-anim"></i>
+                        <h4 class="text-white font-black uppercase tracking-tight">Stable IP Migration</h4>
+                        <p class="text-slate-400 text-[10px] uppercase font-bold mt-2">Zero Data Loss Architecture</p>
+                    </div>
+                </div>`
+            },
+            4: {
+                content: `
+                <div class="slide-in-right w-full">
+                    <div class="flex justify-between items-end mb-8">
+                        <div>
+                            <h2 class="text-3xl font-black uppercase italic text-slate-900 leading-none">Catalog Storefront</h2>
+                            <p class="text-slate-400 font-bold text-xs mt-2 uppercase">Revenue Generation Layer</p>
+                        </div>
+                        <i data-lucide="credit-card" class="text-slate-200 w-12 h-12"></i>
+                    </div>
+                    <div class="grid grid-cols-2 gap-6">
+                        <div class="group bg-white rounded-3xl border border-slate-100 shadow-xl overflow-hidden hover:border-orange-500 transition-all cursor-pointer">
+                            <div class="h-32 bg-slate-100 flex items-center justify-center">
+                                <i data-lucide="flame" class="text-slate-300 group-hover:text-orange-500 transition-colors w-12 h-12"></i>
+                            </div>
+                            <div class="p-6">
+                                <h5 class="font-black uppercase text-xs text-slate-900">Hazmat Response Cert</h5>
+                                <p class="text-orange-600 font-black text-xl mt-2">$450.00</p>
+                            </div>
+                        </div>
+                        <div class="group bg-white rounded-3xl border border-slate-100 shadow-xl overflow-hidden hover:border-orange-500 transition-all cursor-pointer">
+                            <div class="h-32 bg-slate-100 flex items-center justify-center">
+                                <i data-lucide="shield-check" class="text-slate-300 group-hover:text-orange-500 transition-colors w-12 h-12"></i>
+                            </div>
+                            <div class="p-6">
+                                <h5 class="font-black uppercase text-xs text-slate-900">Leadership Essentials</h5>
+                                <p class="text-orange-600 font-black text-xl mt-2">$1,200.00</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>`
+            },
+            5: {
+                content: `
+                <div class="slide-in-right w-full text-center">
+                    <div class="mb-12">
+                        <h2 class="text-3xl font-black uppercase italic text-slate-900">Automated Provisioning</h2>
+                        <p class="text-slate-400 font-bold text-xs mt-2 uppercase">From Purchase to Learner in < 1 Second</p>
+                    </div>
+                    <div class="flex items-center justify-center gap-4 max-w-2xl mx-auto">
+                        <div class="w-32 text-center">
+                            <div class="w-16 h-16 bg-blue-50 rounded-2xl flex items-center justify-center mx-auto mb-2 shadow-inner border border-blue-100 text-blue-600">
+                                <i data-lucide="shopping-bag"></i>
+                            </div>
+                            <span class="text-[9px] font-black uppercase text-slate-400">Step 1: Buy</span>
+                        </div>
+                        <div class="flex-1 h-px bg-slate-200 border-t-2 border-dashed border-slate-300 relative">
+                            <div class="absolute top-[-8px] left-0 text-orange-500 animate-[move_2s_linear_infinite]" style="animation: moveRight 2s infinite">
+                                <i data-lucide="zap" class="w-4 h-4 fill-current"></i>
+                            </div>
+                        </div>
+                        <div class="w-32 text-center">
+                            <div class="w-16 h-16 bg-orange-50 rounded-2xl flex items-center justify-center mx-auto mb-2 shadow-inner border border-orange-100 text-orange-600">
+                                <i data-lucide="user-plus"></i>
+                            </div>
+                            <span class="text-[9px] font-black uppercase text-slate-400">Step 2: Provision</span>
+                        </div>
+                        <div class="flex-1 h-px bg-slate-200 border-t-2 border-dashed border-slate-300"></div>
+                        <div class="w-32 text-center">
+                            <div class="w-16 h-16 bg-green-50 rounded-2xl flex items-center justify-center mx-auto mb-2 shadow-inner border border-green-100 text-green-600">
+                                <i data-lucide="graduation-cap"></i>
+                            </div>
+                            <span class="text-[9px] font-black uppercase text-slate-400">Step 3: Train</span>
+                        </div>
+                    </div>
+                </div>
+                <style>
+                    @keyframes moveRight { from { left: 0%; } to { left: 100%; } }
+                </style>`
+            }
+        };
+
+        function showStep(num) {
+            // Update Menu Styles
+            for (let i = 1; i <= 5; i++) {
+                const el = document.getElementById(`step-nav-${i}`);
+                if (i === num) el.classList.add('step-active');
+                else el.classList.remove('step-active');
+            }
+
+            // Update Stage
+            const canvas = document.getElementById('visual-canvas');
+            canvas.innerHTML = steps[num].content;
+            
+            // Refresh Icons
+            lucide.createIcons();
+        }
+
+        window.onload = () => showStep(1);
+    </script>
+</body>
+</html>
